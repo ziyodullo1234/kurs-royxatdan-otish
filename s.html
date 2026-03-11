@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kursga ro'yxatdan o'tish</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+background:linear-gradient(120deg,#2563eb,#1e40af);
+padding:20px;
+}
+
+.card{
+width:100%;
+max-width:420px;
+background:white;
+border-radius:16px;
+padding:35px;
+box-shadow:0 20px 40px rgba(0,0,0,0.15);
+}
+
+.logo{
+font-size:24px;
+font-weight:600;
+color:#1e3a8a;
+margin-bottom:8px;
+}
+
+.subtitle{
+font-size:14px;
+color:#6b7280;
+margin-bottom:25px;
+}
+
+.input-group{
+margin-bottom:18px;
+}
+
+label{
+font-size:13px;
+color:#374151;
+display:block;
+margin-bottom:6px;
+}
+
+input,select{
+width:100%;
+padding:13px;
+border-radius:8px;
+border:1px solid #e5e7eb;
+font-size:14px;
+transition:0.2s;
+}
+
+input:focus,select:focus{
+outline:none;
+border-color:#2563eb;
+box-shadow:0 0 0 3px rgba(37,99,235,0.15);
+}
+
+button{
+width:100%;
+padding:14px;
+border:none;
+border-radius:10px;
+background:#2563eb;
+color:white;
+font-size:15px;
+font-weight:500;
+cursor:pointer;
+transition:0.2s;
+}
+
+button:hover{
+background:#1d4ed8;
+}
+
+.success{
+margin-top:15px;
+font-size:14px;
+color:#16a34a;
+text-align:center;
+}
+
+@media(max-width:480px){
+
+.card{
+padding:25px;
+border-radius:14px;
+}
+
+.logo{
+font-size:20px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="logo">Kursga yozilish</div>
+<div class="subtitle">Ma'lumotlaringizni kiriting</div>
+
+<div class="input-group">
+<label>Ism</label>
+<input type="text" id="name" placeholder="Ismingiz">
+</div>
+
+<div class="input-group">
+<label>Familiya</label>
+<input type="text" id="surname" placeholder="Familiyangiz">
+</div>
+
+<div class="input-group">
+<label>Telefon</label>
+<input type="text" id="phone" placeholder="+998 xx xxx xx xx">
+</div>
+
+<div class="input-group">
+<label>Kurs</label>
+<select id="course">
+<option value="">Kursni tanlang</option>
+<option>Kompyuter savodxonligi</option>
+<option>Dasturlash</option>
+</select>
+</div>
+
+<button onclick="sendData()">Ro'yxatdan o'tish</button>
+
+<div class="success" id="msg"></div>
+
+</div>
+
+<script>
+
+function sendData(){
+
+let name=document.getElementById("name").value
+let surname=document.getElementById("surname").value
+let phone=document.getElementById("phone").value
+let course=document.getElementById("course").value
+
+if(name==""||surname==""||phone==""||course==""){
+alert("Barcha maydonlarni to'ldiring")
+return
+}
+
+let token="8749994918:AAH39uwR9LvJ7mWml324kj5__SNGA3E6URo"
+let chat_id="-1003129299486"
+
+let text=`📥 Yangi o'quvchi
+
+👤 Ism: ${name}
+👤 Familiya: ${surname}
+📞 Telefon: ${phone}
+📚 Kurs: ${course}`
+
+let url=`https://api.telegram.org/bot${token}/sendMessage?chat_id=${chat_id}&text=${encodeURIComponent(text)}`
+
+fetch(url)
+
+document.getElementById("msg").innerText="Ma'lumot yuborildi"
+
+}
+
+</script>
+
+</body>
+</html>
